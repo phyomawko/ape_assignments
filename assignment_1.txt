@@ -1,0 +1,27 @@
+# Root Cause of the Problem
+
+The python application generates logs to log file (/var/log/storage-breaker/application.log) continuously. So after about 2 hours, storage disk becomes full and application goes unhealthy.
+
+# How I Found the Root Cause
+
+When I check the disk utilization at the time of failure, it is 100 percent. So I thought that the python code generates something in somewhere. And I found the log file path in python code.
+
+# How I solve this
+
+Firstly, I made an IAM role with s3 full permissions. And I attached this role in ec2 instance running this python application.
+Then I created a S3 bucket named "kokhantassignmentsbucket". 
+
+Secondly, I made a bash script in ec2 instance. The script is as follows.
+
+#!/bin/bash
+aws s3 cp /var/log/storage-breaker/application.log s3://kokhantassignmentsbucket/$(date +%Y-%m-%d_%H-%M-%S)_application_log.log
+truncate -s 0 /var/log/storage-breaker/application.log
+
+
+   Explanation of the script
+   Firstly, I copy the log file to s3 bucket. This is meant for log retention. Then I clear the storage utilization of the log file with "truncate" command.
+
+Thirdly, I made cronjob to run the above script for every 30 minutes 
+
+*/30 * * * * bash /root/rest_log.sh
+(Note: /root/rest_log.sh is the above script file)

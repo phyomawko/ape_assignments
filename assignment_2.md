@@ -54,9 +54,9 @@ Service A will run on multiple EC2 instances behind an Application Load Balancer
 ### EC2 Selection
 
 - **Instance Family:** Compute Optimized
-- **Instance Type:** `c7i.xlarge`
+- **Instance Type:** `c7i-flex.large`
 
-### Why c7i.xlarge?
+### Why c7i-flex.large?
 
 The workload mainly performs:
 
@@ -241,6 +241,6 @@ The architecture consists of:
 - Auto Scaling Group
 - Two Availability Zones
 - Public Subnets
-- Service A EC2 instances (`c7i.xlarge`)
+- Service A EC2 instances (`c7i-flex.large`)
 - Private Subnet
 - Redis EC2 instance (`r7i.xlarge`)
